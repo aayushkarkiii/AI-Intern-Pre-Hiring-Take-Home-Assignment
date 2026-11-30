@@ -23,19 +23,17 @@ This repository contains my submission for the AI Intern take-home assignment, c
 
 1. **Clone the repository** and move into the project root:
    ```bash
-   git clone <your-repo-url>
-   cd <your-repo-folder>
+   git clone https://github.com/aayushkarkiii/AI-Intern-Pre-Hiring-Take-Home-Assignment.git
+   cd AI-Intern-Pre-Hiring-Take-Home-Assignment
    ```
 
 2. **Create and activate a virtual environment:**
 
-   **Linux:**
+   **macOS / Linux:**
    ```bash
    python3 -m venv venv
    source venv/bin/activate
    ```
-
-
 
 3. **Install dependencies:**
    ```bash
@@ -68,7 +66,7 @@ python task2_api_client.py
 **What it does:**
 
 - Sends a GET request to `https://jsonplaceholder.typicode.com/posts` with a 10-second timeout and retrieves the first 5 posts.
-- Formats each post into `{"doc_id", "title", "content", "word_count"}`, replacing newline characters (`\n`) with spaces and trimming whitespace.
+- Formats each post into `{"doc_id": ..., "title": ..., "content": ..., "word_count": ...}`, replacing newline characters (`\n`) with spaces and trimming whitespace.
 - Logs timestamped `INFO`, `ERROR`, and `WARNING` messages using Python's `logging` module.
 - Returns 2 fallback mock documents in the same schema if a timeout, connection error, HTTP error, or invalid JSON response occurs.
 
@@ -91,4 +89,3 @@ Written answers for Scenarios A, B, and C are documented in [ANSWERS.md](./ANSWE
 - **Category & JSON Resilience:** Missing or whitespace-only categories default to `"Unknown"`, and `task1_nlp_cleaner.py` catches `FileNotFoundError` and `json.JSONDecodeError` to fail with clear messages rather than raw tracebacks.
 
 - **API Safety Boundaries:** `task2_api_client.py` enforces `timeout=10` to avoid indefinite hangs and calls `response.raise_for_status()` because `requests.get()` does not raise exceptions on HTTP 4xx/5xx responses by default.
-# AI-Intern-Pre-Hiring-Take-Home-Assignment
